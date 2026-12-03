@@ -1,0 +1,18 @@
+<%- include('../partials/head', { titulo: 'Lançamentos', script: 'lancamentos' }) %>
+<body>
+  <%- include('../partials/topo') %>
+  <main class="conteudo">
+    <div class="cabecalho"><h1>Lançamentos</h1>
+      <form class="filtros" id="filtros">
+        <label>Mês<input type="month" name="mes" value="<%= mes %>" required></label>
+        <label>Usuário<select name="usuarioId"><option value="">Todos</option></select></label>
+        <label>Situação<select name="status"><option value="">Todas</option><option value="AGENDADO">Agendado</option><option value="ENVIANDO">Enviando</option><option value="ENVIADO">Enviado</option><option value="SIMULADO">Simulado</option><option value="FALHA">Falha</option><option value="PERDIDO">Perdido</option></select></label>
+      </form>
+    </div>
+    <div class="cartao tabela"><table>
+      <thead><tr><th>Data</th><th>Usuário</th><th>Marcação</th><th>Hora</th><th>Situação</th><th>Detalhe</th></tr></thead>
+      <tbody id="linhas"></tbody>
+    </table></div>
+  </main>
+</body>
+</html>

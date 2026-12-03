@@ -1,0 +1,29 @@
+<%- include('partials/head', { titulo: 'Calendário', script: 'calendario' }) %>
+<body>
+  <%- include('partials/topo') %>
+  <main class="conteudo">
+    <section class="hoje" aria-labelledby="hoje-titulo">
+      <h2 id="hoje-titulo">Hoje</h2>
+      <ol class="linha" id="linha-hoje"></ol>
+    </section>
+    <section>
+      <div class="cabecalho">
+        <h1 id="mes-titulo">&nbsp;</h1>
+        <div class="acoes">
+          <button class="botao claro" id="anterior" type="button" aria-label="Mês anterior">‹</button>
+          <select id="mes" aria-label="Mês"></select>
+          <select id="ano" aria-label="Ano"></select>
+          <button class="botao claro" id="atual" type="button">Mês atual</button>
+          <button class="botao claro" id="proximo" type="button" aria-label="Próximo mês">›</button>
+        </div>
+      </div>
+      <div class="semana" aria-hidden="true"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
+      <div class="grade" id="grade"></div>
+      <ul class="legenda">
+        <li class="st-AGENDADO">Agendado</li><li class="st-ENVIADO">Enviado</li><li class="st-SIMULADO">Simulado</li>
+        <li class="st-FALHA">Falha</li><li class="st-PERDIDO">Perdido</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

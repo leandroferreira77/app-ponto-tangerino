@@ -1,0 +1,31 @@
+<%- include('partials/head', { titulo: 'Configurações', script: 'configuracoes' }) %>
+<body>
+  <%- include('partials/topo') %>
+  <main class="conteudo estreito">
+    <h1>Configurações</h1>
+    <form class="cartao" id="form-config">
+      <h2>Dados do Tangerino</h2>
+      <p class="suave">Usados para registrar o seu ponto nos horários do calendário.</p>
+      <div class="dupla">
+        <label>Empregador<input name="empregador" maxlength="30" required autocomplete="off"></label>
+        <label>PIN<input name="pin" type="password" maxlength="20" autocomplete="new-password"><small id="dica-pin"></small></label>
+        <label>ID do funcionário<input name="funcionarioId" inputmode="numeric" maxlength="15" required autocomplete="off"></label>
+        <label>ID da atividade<input name="idAtividade" type="number" min="1" max="999999999" required><small>Padrão: 6</small></label>
+      </div>
+      <label>Authorization<input name="authorization" class="mono" maxlength="300" required autocomplete="off">
+        <small>Preenchido a partir do ID do funcionário e do empregador. Altere só se o seu for diferente.</small></label>
+      <div class="rodape"><button class="botao" type="submit">Salvar dados</button></div>
+    </form>
+    <form class="cartao" id="form-senha">
+      <h2>Senha de acesso</h2>
+      <input type="text" name="usuario" autocomplete="username" value="<%= usuario.email %>" hidden>
+      <label>Senha atual<input type="password" name="atual" autocomplete="current-password" required></label>
+      <div class="dupla">
+        <label>Nova senha<input type="password" name="nova" autocomplete="new-password" minlength="8" required></label>
+        <label>Repita a nova senha<input type="password" name="repetir" autocomplete="new-password" minlength="8" required></label>
+      </div>
+      <div class="rodape"><button class="botao" type="submit">Trocar senha</button></div>
+    </form>
+  </main>
+</body>
+</html>

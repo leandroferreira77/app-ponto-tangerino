@@ -1,0 +1,17 @@
+<header class="topo">
+  <a class="marca" href="/">ponto<i></i></a>
+  <nav class="menu" aria-label="Principal">
+    <% const item = (id, url, nome) => { %><a href="<%= url %>" <%- pagina === id ? 'aria-current="page"' : '' %>><%= nome %></a><% } %>
+    <% item('calendario', '/', 'Calendário') %>
+    <% item('configuracoes', '/configuracoes', 'Configurações') %>
+    <% if (usuario.perfil === 'SUPER_ADMIN') { %>
+      <% item('lancamentos', '/admin/lancamentos', 'Lançamentos') %>
+      <% item('usuarios', '/admin/usuarios', 'Usuários') %>
+    <% } %>
+  </nav>
+  <div class="conta">
+    <% if (modo !== 'real') { %><span class="selo" title="Nenhum ponto é enviado ao Tangerino">Simulação</span><% } %>
+    <span class="nome"><%= usuario.nome %></span>
+    <button class="link" id="sair" type="button">Sair</button>
+  </div>
+</header>

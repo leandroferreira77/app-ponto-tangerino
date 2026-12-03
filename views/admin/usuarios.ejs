@@ -1,0 +1,12 @@
+<%- include('../partials/head', { titulo: 'Usuários', script: 'usuarios' }) %>
+<body data-eu="<%= usuario.id %>">
+  <%- include('../partials/topo') %>
+  <main class="conteudo">
+    <div class="cabecalho"><h1>Usuários</h1><button class="botao" id="novo" type="button">Novo usuário</button></div>
+    <div class="cartao tabela"><table>
+      <thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Tangerino</th><th>Situação</th><th><span class="oculto">Ações</span></th></tr></thead>
+      <tbody id="linhas"></tbody>
+    </table></div>
+  </main>
+</body>
+</html>
